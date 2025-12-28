@@ -1,0 +1,134 @@
+/* ==================== Reset ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at 20% 20%, #001f3f, #000);
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ==================== Efeitos Futuristas ==================== */
+
+.raio-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none; /* Adicione esta linha */
+}
+
+
+.glow {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0, 153, 255, 0.3), transparent 70%);
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: moveGlow 8s infinite alternate ease-in-out;
+}
+
+.glow:nth-child(1) {
+  top: 10%;
+  left: 10%;
+}
+
+.glow:nth-child(2) {
+  bottom: 15%;
+  right: 15%;
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.2), transparent 70%);
+}
+
+@keyframes moveGlow {
+  from { transform: translateY(-20px); }
+  to { transform: translateY(20px); }
+}
+
+/* ==================== Conteúdo Principal ==================== */
+.hero {
+  text-align: center;
+  z-index: 2;
+  animation: fadeIn 2s ease-in;
+}
+
+.hero img {
+  width: 400px;
+  max-width: 80vw;
+  filter: drop-shadow(0 0 15px rgba(0, 200, 255, 0.8));
+}
+
+.hero h1 {
+  margin-top: 30px;
+  font-size: 2.5rem;
+  color: #ffffff;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px #00ccff;
+}
+
+.hero p {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  color: #00ccff;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px #00ccff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== Botão Futurístico ==================== */
+.btn-futuristic {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 15px 50px;
+  color: #00eaff;
+  font-size: 1.2rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 4px solid #ffffff;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s ease;
+  text-shadow: 0 0 10px #00eaff;
+  box-shadow: 0 0 20px rgba(0, 234, 255, 0.3);
+}
+
+.btn-futuristic::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(0,234,255,0.6), transparent);
+  transition: 0.6s;
+}
+
+.btn-futuristic:hover::before {
+  left: 100%;
+}
+
+.btn-futuristic:hover {
+  background: #00eaff;
+  color: #000;
+  box-shadow: 0 0 25px #00eaff, 0 0 60px #00eaff;
+  transform: scale(1.05);
+}
